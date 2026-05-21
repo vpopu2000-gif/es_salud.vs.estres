@@ -3,673 +3,835 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tarea para casa — A0</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<title>Tarea: El estrés y la vida moderna · A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --rose:#c9a89a;--rose-lt:#f5e6e0;--rose-mid:#e8c8bc;
-    --brown:#3d2018;--brown-md:#7b3b27;--brown-lt:#8b6358;
-    --cream:#fdf5f2;--ink:#1a1008;--gray:#6b6058;--line:#e8d5ce;
-    --green-lt:#e8f0e8;--green:#2a5a2a;--purple-lt:#ede8f5;--purple:#4a2e8b;
+    --dusty: #c4aec4;
+    --dusty-light: #f5eef5;
+    --dusty-mid: #e5d5e5;
+    --dusty-dark: #b09ab0;
+    --ink: #221833;
+    --ink-mid: #5a4870;
+    --ink-light: #8a7a9a;
+    --accent: #7a5a8a;
+    --accent-light: #9a7aaa;
+    --correct: #2d5a0e;
+    --correct-bg: #e8f4d8;
+    --wrong: #8a2020;
+    --wrong-bg: #faeaea;
+    --gold: #9a6010;
+    --gold-bg: #fdf2dc;
+    --gold-border: #d4a040;
+    --page-bg: #faf7f5;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Source Serif 4',Georgia,serif;background:#f0e8e2;color:var(--ink);min-height:100vh;padding:2rem 1rem 3rem}
-  .page{max-width:800px;margin:0 auto;background:#fffcfa;border:1px solid var(--line);border-radius:2px;padding:3rem 3.5rem 3.5rem;position:relative}
-  .page::before,.page::after{content:'';position:absolute;width:22px;height:22px;border-color:var(--rose);border-style:solid;pointer-events:none}
-  .page::before{top:14px;left:14px;border-width:1.5px 0 0 1.5px}
-  .page::after{bottom:14px;right:14px;border-width:0 1.5px 1.5px 0}
-  .header{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;margin-bottom:2.5rem;padding-bottom:1.75rem;border-bottom:1.5px solid var(--rose)}
-  .hw-label{display:inline-block;background:var(--rose-lt);color:var(--brown-md);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:4px 14px;border:.5px solid var(--rose-mid);border-radius:20px;font-weight:600;margin-bottom:.8rem}
-  h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--brown);line-height:1.2;margin-bottom:.3rem}
-  .header-sub{font-size:13px;color:var(--brown-lt);font-style:italic}
-  .name-box{background:var(--cream);border:.5px solid var(--line);border-radius:8px;padding:.75rem 1rem;min-width:180px}
-  .name-box label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--brown-lt);font-weight:600;margin-bottom:5px}
-  .name-box input{width:100%;border:none;border-bottom:1px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);outline:none;padding:2px 0;height:24px}
-  .name-box input::placeholder{color:var(--rose-mid);font-style:italic;font-size:12px}
-  .part-header{display:flex;align-items:center;gap:12px;margin:2.25rem 0 .4rem}
-  .part-badge{background:var(--brown);color:#fffcfa;font-size:10px;text-transform:uppercase;letter-spacing:.14em;padding:4px 12px;border-radius:2px;font-weight:600;white-space:nowrap}
-  .part-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--brown)}
-  .part-rule{flex:1;border-top:1px solid var(--rose-mid)}
-  .part-desc{font-size:12.5px;color:var(--brown-lt);font-style:italic;margin-bottom:1.5rem;padding-left:2px}
-  .section{margin-bottom:2rem}
-  .section-header{display:flex;align-items:center;gap:9px;margin-bottom:.65rem}
-  .s-num{width:24px;height:24px;border-radius:50%;background:var(--rose-lt);border:1px solid var(--rose-mid);color:var(--brown-md);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .s-title{font-family:'Playfair Display',serif;font-size:14.5px;font-weight:600;color:var(--brown)}
-  .s-sub{font-size:11.5px;color:var(--brown-lt);font-style:italic;margin-left:auto}
-  .task-note{font-size:12px;color:var(--gray);font-style:italic;margin-bottom:10px;line-height:1.5}
-  .task-box{background:var(--cream);border:.5px solid var(--line);border-radius:8px;padding:1.25rem 1.5rem}
-  .blank{display:inline-block;border-bottom:1.5px solid var(--rose);height:20px;vertical-align:bottom;min-width:90px}
-  .blank.sm{min-width:60px}.blank.md{min-width:130px}.blank.lg{min-width:180px}
-  .situation-card{background:#fffcfa;border:.5px solid var(--line);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem}
-  .situation-card:last-child{margin-bottom:0}
-  .sit-label{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  .sit-icon{font-size:20px;line-height:1}
-  .sit-context{font-size:12.5px;color:var(--brown-md);font-weight:600;font-family:'Playfair Display',serif}
-  .sit-hint{font-size:11px;color:var(--gray);font-style:italic}
-  .speech-bubble{background:var(--rose-lt);border:.5px solid var(--rose-mid);border-radius:8px;padding:.7rem 1rem;margin-bottom:8px;font-size:13.5px;font-family:'Playfair Display',serif;color:var(--brown)}
-  .speech-bubble .speaker-tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--brown-lt);font-weight:600;margin-bottom:3px;font-family:'Source Serif 4',serif}
-  .mc-options{display:flex;flex-direction:column;gap:7px;margin-top:6px}
-  .mc-option{display:flex;align-items:center;gap:10px;cursor:pointer;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:#fffcfa;transition:background .15s,border-color .15s;font-size:13.5px;font-family:'Playfair Display',serif;color:var(--brown);user-select:none}
-  .mc-option:hover{background:var(--rose-lt);border-color:var(--rose-mid)}
-  .mc-option.correct{background:var(--green-lt)!important;border-color:#7bc47b!important}
-  .mc-option.wrong{background:#fce8e8!important;border-color:#e07070!important}
-  .mc-circle{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--rose-mid);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--brown-lt);flex-shrink:0;font-family:'Source Serif 4',serif;transition:background .15s}
-  .mc-option.correct .mc-circle{background:#7bc47b;border-color:#7bc47b;color:white}
-  .mc-option.wrong .mc-circle{background:#e07070;border-color:#e07070;color:white}
-  .divider{border:none;border-top:1px dashed var(--rose-mid);margin:2.25rem 0}
-  .chat-frame{background:#f0f0f0;border-radius:14px;overflow:hidden;border:.5px solid #ddd}
-  .chat-topbar{background:#4a7c59;color:white;padding:8px 14px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;font-family:'Source Serif 4',serif}
-  .chat-dot{width:8px;height:8px;border-radius:50%;background:#90e09a}
-  .chat-body{padding:14px;display:flex;flex-direction:column;gap:8px}
-  .chat-msg{max-width:75%;padding:8px 12px;border-radius:12px;font-size:13px;font-family:'Source Serif 4',serif;line-height:1.4}
-  .chat-msg.received{background:white;border-radius:4px 12px 12px 12px;align-self:flex-start;color:var(--ink)}
-  .chat-msg.sent{background:#dcf8c6;border-radius:12px 4px 12px 12px;align-self:flex-end;color:var(--ink)}
-  .chat-msg.blank-msg{background:#f9f9f9;border:1.5px dashed var(--rose);border-radius:12px 4px 12px 12px;align-self:flex-end;min-width:160px}
-  .chat-msg.blank-msg input{width:100%;border:none;background:transparent;font-family:'Playfair Display',serif;font-size:13px;color:#3d2018;outline:none;padding:6px 4px}
-  .chat-time{font-size:10px;color:#aaa;text-align:right;margin-top:2px}
-  .answer-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-  .a-chip{background:var(--rose-lt);border:1.5px solid var(--rose-mid);border-radius:16px;padding:5px 14px;font-size:13px;font-family:'Playfair Display',serif;color:var(--brown);cursor:pointer;transition:background .15s,opacity .15s;user-select:none}
-  .a-chip:hover{background:var(--rose-mid)}
-  .a-chip.used{opacity:.35;pointer-events:none}
-  .eq-blank{display:inline-block;min-width:110px;height:30px;border-radius:6px;border:1.5px dashed var(--rose);background:#fffcfa;vertical-align:middle;cursor:pointer;padding:0 8px;line-height:30px;font-size:13px;color:var(--brown-md);transition:background .15s}
-  .eq-blank.filled{border-style:solid;border-color:var(--rose);background:var(--rose-lt)}
-  .eq-blank.correct-fill{border-color:#7bc47b;background:var(--green-lt);color:var(--green)}
-  .eq-blank.wrong-fill{border-color:#e07070;background:#fce8e8;color:#b03030}
-  .equation-list{display:flex;flex-direction:column;gap:10px}
-  .equation-row{display:flex;align-items:center;gap:8px;font-size:14px;font-family:'Playfair Display',serif;color:var(--brown);flex-wrap:wrap}
-  .eq-left{flex:1;min-width:180px}
-  .check-btn{background:var(--brown);color:#fffcfa;border:none;border-radius:6px;padding:8px 20px;font-size:12.5px;font-family:'Source Serif 4',serif;font-weight:600;cursor:pointer;letter-spacing:.04em;transition:background .15s}
-  .check-btn:hover{background:var(--brown-md)}
-  .reset-btn{background:transparent;color:var(--brown-lt);border:.5px solid var(--rose);border-radius:6px;padding:6px 16px;font-size:12px;font-family:'Source Serif 4',serif;cursor:pointer;transition:background .15s;margin-left:8px}
-  .reset-btn:hover{background:var(--rose-lt)}
-  .figure-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
-  .figure-grid.bottom{grid-template-columns:repeat(3,1fr);margin-top:10px}
-  .figure-card{background:#fffcfa;border:.5px solid var(--line);border-radius:8px;padding:.7rem .5rem .6rem;text-align:center}
-  .figure-emoji{font-size:28px;line-height:1;margin-bottom:6px}
-  .figure-input{width:100%;border:none;border-bottom:1.5px solid var(--rose);background:transparent;text-align:center;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);padding:3px 4px;outline:none}
-  .figure-input:focus{border-bottom-color:var(--brown-md)}
-  .figure-input::placeholder{color:var(--rose-mid);font-style:italic;font-size:12px}
-  .given{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--brown-md)}
-  .pron-ru{font-size:11.5px;color:var(--brown-lt);font-style:italic}
-  .pronoun-table{width:100%;border-collapse:collapse;font-size:13.5px}
-  .pronoun-table th{background:var(--rose-lt);color:var(--brown-md);font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:8px 14px;text-align:left;font-weight:600;border-bottom:1px solid var(--rose-mid)}
-  .pronoun-table td{padding:9px 14px;border-bottom:.5px solid var(--line);vertical-align:middle}
-  .pronoun-table tr:last-child td{border-bottom:none}
-  .persona-cell{color:var(--gray);font-size:12px;font-style:italic}
-  .pron{font-family:'Playfair Display',serif;font-weight:600;font-size:15px;color:var(--brown)}
-  .pron.formal{color:var(--brown-md)}
-  .note-pill{display:inline-block;font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-left:6px;vertical-align:middle}
-  .note-pill.f{background:var(--green-lt);color:var(--green)}
-  .note-pill.i{background:var(--purple-lt);color:var(--purple)}
-  .answer-key{background:var(--rose-lt);border:.5px solid var(--rose-mid);border-radius:8px;padding:1rem 1.4rem;margin-top:2.5rem}
-  .answer-key summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brown-md);user-select:none}
-  .answer-key summary::-webkit-details-marker{display:none}
-  .answer-key summary::before{content:'▶';font-size:9px;color:var(--rose);transition:transform .2s;display:inline-block}
-  .answer-key[open] summary::before{transform:rotate(90deg)}
-  .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 2rem;margin-top:1rem;padding-top:1rem;border-top:.5px solid var(--rose-mid)}
-  .key-item{font-size:12.5px;color:var(--gray);line-height:1.7}
-  .key-item strong{color:var(--brown-md);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
 
-  /* ── TELEGRAM SUBMIT BLOCK ── */
-  .tg-block{background:linear-gradient(135deg,#e8f5e9 0%,#f0f8f0 100%);border:1.5px solid #a5d6a7;border-radius:12px;padding:1.75rem 2rem;margin-top:2.5rem;text-align:center}
-  .tg-block h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#1b5e20;margin-bottom:.4rem}
-  .tg-block p{font-size:12.5px;color:#388e3c;margin-bottom:1.25rem;font-style:italic}
-  .tg-submit{background:#2e7d32;color:white;border:none;border-radius:8px;padding:11px 30px;font-size:14px;font-family:'Source Serif 4',serif;font-weight:600;cursor:pointer;transition:background .2s,transform .1s;letter-spacing:.03em;display:inline-flex;align-items:center;gap:8px}
-  .tg-submit:hover{background:#1b5e20}
-  .tg-submit:active{transform:scale(.97)}
-  .tg-submit:disabled{background:#a5d6a7;cursor:not-allowed}
-  .tg-status{margin-top:1rem;font-size:13px;font-style:italic;min-height:20px}
-  .tg-status.sending{color:#558b2f}
-  .tg-status.ok{color:#2e7d32;font-weight:600}
-  .tg-status.err{color:#c62828}
-  .score-preview{display:inline-flex;align-items:center;gap:10px;background:white;border:.5px solid #a5d6a7;border-radius:8px;padding:8px 16px;margin-bottom:1.25rem;font-size:13px;color:#2e7d32;font-weight:600}
-  .score-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1b5e20}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  @media print{
-    body{background:white;padding:0}
-    .page{border:none;padding:2cm 2.5cm;box-shadow:none;max-width:none}
-    .page::before,.page::after{display:none}
-    .answer-key,.tg-block,.check-btn,.reset-btn{display:none}
-    @page{margin:1.5cm;size:A4}
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
   }
-  @media(max-width:600px){
-    .page{padding:1.5rem 1.25rem}
-    .header{grid-template-columns:1fr}
-    .figure-grid{grid-template-columns:repeat(2,1fr)}
-    .figure-grid.bottom{grid-template-columns:repeat(2,1fr)}
-    .key-grid{grid-template-columns:1fr}
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding: 2rem 2.5rem;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid var(--dusty);
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--dusty-dark), var(--accent-light));
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header .sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    font-style: italic;
+  }
+  .header-deco {
+    font-size: 72px;
+    opacity: 0.12;
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dusty-mid);
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-light);
+  }
+  .meta-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--dusty);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.1s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-head {
+    background: var(--dusty-mid);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--dusty);
+  }
+  .sec-num {
+    background: var(--accent);
+    color: #fff;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sec-label {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ink-light);
+    font-style: italic;
+    background: rgba(255,255,255,0.6);
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--dusty);
+  }
+  .sec-body {
+    padding: 20px 22px;
+  }
+
+  /* ── HINT ── */
+  .hint {
+    background: var(--dusty-light);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    font-style: italic;
+    margin-bottom: 16px;
+    border: 1px solid var(--dusty-mid);
+    line-height: 1.5;
+  }
+
+  /* ── MATCH ── */
+  .match-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .match-word {
+    background: var(--dusty-mid);
+    border-radius: 22px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--ink);
+    font-style: italic;
+    min-width: 155px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    border: 1px solid var(--dusty);
+    flex-shrink: 0;
+  }
+  .match-sel {
+    flex: 1;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    border: 1px solid var(--dusty);
+    border-radius: 9px;
+    color: var(--ink);
+    background: #fff;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7a9a' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+    transition: border-color 0.15s;
+  }
+  .match-sel:focus { outline: none; border-color: var(--accent); }
+  .match-indicator {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+
+  /* ── WORD BANK ── */
+  .words-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: var(--dusty-light);
+    border-radius: 10px;
+    border: 1px solid var(--dusty-mid);
+  }
+  .word-tag {
+    background: #fff;
+    border: 1px solid var(--dusty);
+    border-radius: 22px;
+    padding: 4px 13px;
+    font-size: 12.5px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    color: var(--ink);
+  }
+
+  /* ── FILL IN ── */
+  .fill-row { margin-bottom: 12px; }
+  .fill-sent {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 2;
+  }
+  .num-label {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .fill-input {
+    border: none;
+    border-bottom: 2px solid var(--accent);
+    background: transparent;
+    padding: 1px 6px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink);
+    width: 155px;
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .fill-input:focus { outline: none; border-bottom-color: var(--ink); }
+
+  /* ── TRUE FALSE ── */
+  .tf-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 11px 14px;
+    background: var(--dusty-light);
+    border-radius: 10px;
+    border: 1px solid var(--dusty-mid);
+    transition: background 0.2s;
+  }
+  .tf-num {
+    background: var(--accent);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tf-text {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .tf-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .tf-btn {
+    padding: 5px 14px;
+    border: 1px solid var(--dusty);
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: var(--ink-mid);
+    font-family: 'Source Serif 4', serif;
+    transition: all 0.15s;
+  }
+  .tf-btn:hover { background: var(--dusty-mid); }
+  .tf-btn.sel-v { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .tf-btn.sel-f { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+
+  /* ── PERSONAL ── */
+  .pq-wrap { margin-bottom: 12px; }
+  .pq-label {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 7px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .pq-num {
+    background: var(--dusty-mid);
+    color: var(--accent);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border: 1px solid var(--dusty);
+  }
+  .pq-input {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid var(--dusty);
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: 'Source Serif 4', serif;
+    color: var(--ink);
+    background: #fff;
+    resize: vertical;
+    min-height: 54px;
+    transition: border-color 0.15s;
+    line-height: 1.5;
+  }
+  .pq-input:focus { outline: none; border-color: var(--accent); }
+
+  /* ── BUTTONS ── */
+  .btn-check {
+    width: 100%;
+    padding: 11px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-check:hover { background: var(--ink); }
+  .btn-check:active { transform: scale(0.99); }
+
+  .send-wrap {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--dusty);
+    padding: 20px 22px;
+    margin-top: 0.5rem;
+    animation: fadeUp 0.4s 0.25s ease both;
+  }
+  .send-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .send-sub {
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .student-input {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid var(--dusty);
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: 'Source Serif 4', serif;
+    color: var(--ink);
+    background: #fff;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .student-input:focus { outline: none; border-color: var(--accent); }
+
+  .btn-send {
+    width: 100%;
+    padding: 13px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-send:hover { background: var(--accent); }
+  .btn-send:active { transform: scale(0.99); }
+  .btn-send:disabled { opacity: 0.45; cursor: default; }
+  .btn-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* ── SCORE BOX ── */
+  .score-box {
+    display: none;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-top: 10px;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .score-txt { font-size: 12.5px; color: var(--ink-mid); margin-top: 2px; }
+  .result-line {
+    font-size: 12px;
+    margin-top: 5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    line-height: 1.4;
+  }
+  .result-line.fail { background: var(--wrong-bg); color: var(--wrong); }
+
+  /* ── STATUS ── */
+  .status-msg {
+    font-size: 13px;
+    color: var(--ink-light);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+    min-height: 20px;
+  }
+  .status-msg.ok { color: var(--correct); font-weight: 600; font-style: normal; }
+  .status-msg.err { color: var(--wrong); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-light);
+    margin-top: 2rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 520px) {
+    .header h1 { font-size: 24px; }
+    .header-deco { display: none; }
+    .match-row { flex-wrap: wrap; }
+    .match-word { min-width: 100%; }
+    .match-sel { min-width: 100%; }
+    .tf-btns { flex-direction: column; gap: 4px; }
+    .tf-btn { padding: 4px 10px; font-size: 12px; }
   }
 </style>
 </head>
 <body>
+
 <div class="page">
 
   <!-- HEADER -->
   <div class="header">
-    <div class="header-left">
-      <div class="hw-label">Tarea para casa · Домашнее задание · A0</div>
-      <h1>Saludos &amp; Pronombres</h1>
-      <div class="header-sub">Приветствия, прощания и личные местоимения</div>
+    <div class="header-top">
+      <div>
+        <div class="header-tag">Tarea para casa · A2</div>
+        <h1>El estrés y la vida moderna</h1>
+        <div class="sub">Preparación para la lectura del próximo día</div>
+      </div>
+      <div class="header-deco">🌿</div>
     </div>
-    <div class="name-box">
-      <label>Nombre (твоё имя)</label>
-      <input type="text" id="student-name" placeholder="Escribe tu nombre…">
-      <label style="margin-top:10px">Fecha</label>
-      <input type="text" id="student-date" placeholder="22/05/2026">
+    <div class="header-meta">
+      <div class="meta-item"><div class="meta-dot"></div> 4 ejercicios</div>
+      <div class="meta-item"><div class="meta-dot"></div> 26 puntos en total</div>
+      <div class="meta-item"><div class="meta-dot"></div> Vocabulario + conversación</div>
     </div>
   </div>
 
-  <!-- ═══ PARTE 1 ═══ -->
-  <div class="part-header">
-    <span class="part-badge">Parte 1</span>
-    <span class="part-title">Saludos y despedidas</span>
-    <span class="part-rule"></span>
-  </div>
-  <p class="part-desc">Приветствия и прощания — задания на реальные ситуации</p>
-
-  <!-- 1.1 — WhatsApp -->
+  <!-- SECTION 1: MATCH -->
   <div class="section">
-    <div class="section-header">
-      <span class="s-num">1</span>
-      <span class="s-title">El chat de WhatsApp</span>
-      <span class="s-sub">Напиши ответы в чате</span>
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div class="sec-title">Vocabulario — соедини слово и значение</div>
+      <div class="sec-label">Match · 10 pts</div>
     </div>
-    <p class="task-note">Твой друг Marcos написал тебе. Ответь на его сообщения в пустых пузырьках.</p>
-    <div class="task-box" style="padding:0;overflow:hidden;border-radius:8px">
-      <div class="chat-frame">
-        <div class="chat-topbar">
-          <div class="chat-dot"></div>Marcos García
-          <span style="font-size:10px;opacity:.7;margin-left:auto">en línea</span>
-        </div>
-        <div class="chat-body">
-          <div class="chat-msg received">¡Buenos días! ¿Cómo estás? 😊<div class="chat-time">08:30</div></div>
-          <div class="chat-msg blank-msg"><input type="text" id="chat1" placeholder="escribe aquí…"></div>
-          <div class="chat-msg received" style="margin-top:6px">Hasta el martes, ¡buenas noches! 🌙<div class="chat-time">21:45</div></div>
-          <div class="chat-msg blank-msg"><input type="text" id="chat2" placeholder="escribe aquí…"></div>
-        </div>
-      </div>
+    <div class="sec-body">
+      <div class="hint">Соедини каждое слово с его определением. / Une cada palabra con su definición.</div>
+      <div id="match-area"></div>
+      <button class="btn-check" onclick="checkMatch()">Проверить / Comprobar ✓</button>
+      <div class="score-box" id="match-score"></div>
     </div>
   </div>
 
-  <!-- 1.2 — Situaciones -->
+  <!-- SECTION 2: FILL IN -->
   <div class="section">
-    <div class="section-header">
-      <span class="s-num">2</span>
-      <span class="s-title">¿Qué dices?</span>
-      <span class="s-sub">Выбери подходящую фразу</span>
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div class="sec-title">Rellena los huecos — вставь слово</div>
+      <div class="sec-label">Fill in · 6 pts</div>
     </div>
-    <p class="task-note">Нажми на правильный вариант.</p>
-    <div class="task-box">
-      <div class="situation-card">
-        <div class="sit-label"><span class="sit-icon">🏫</span><div><div class="sit-context">Ситуация А</div><div class="sit-hint">Ты входишь в класс в 10 утра. Учитель говорит тебе:</div></div></div>
-        <div class="speech-bubble"><div class="speaker-tag">Profesor:</div>¡Buenos días! ¿Cómo estás?</div>
-        <div class="mc-options" id="mc-a">
-          <div class="mc-option" onclick="checkMC(this,'mc-a',false,'a','a1')"><div class="mc-circle">a</div>¡Buenas noches! Muy bien, gracias.</div>
-          <div class="mc-option" onclick="checkMC(this,'mc-a',true,'a','a2')"><div class="mc-circle">b</div>¡Buenos días! Bien, gracias. ¿Y usted?</div>
-          <div class="mc-option" onclick="checkMC(this,'mc-a',false,'a','a3')"><div class="mc-circle">c</div>¡Hasta luego! Estoy bien.</div>
-        </div>
-      </div>
-      <div class="situation-card">
-        <div class="sit-label"><span class="sit-icon">🛒</span><div><div class="sit-context">Ситуация Б</div><div class="sit-hint">Ты уходишь из магазина в 7 вечера. Продавец говорит:</div></div></div>
-        <div class="speech-bubble"><div class="speaker-tag">Vendedor:</div>¡Buenas tardes! ¡Hasta luego!</div>
-        <div class="mc-options" id="mc-b">
-          <div class="mc-option" onclick="checkMC(this,'mc-b',false,'b','b1')"><div class="mc-circle">a</div>¡Hola! ¿Cómo estás?</div>
-          <div class="mc-option" onclick="checkMC(this,'mc-b',false,'b','b2')"><div class="mc-circle">b</div>¡Buenos días! ¡Hasta mañana!</div>
-          <div class="mc-option" onclick="checkMC(this,'mc-b',true,'b','b3')"><div class="mc-circle">c</div>¡Buenas tardes! ¡Adiós!</div>
-        </div>
-      </div>
-      <div class="situation-card">
-        <div class="sit-label"><span class="sit-icon">📞</span><div><div class="sit-context">Ситуация В</div><div class="sit-hint">Звонит незнакомый человек. Первое, что ты говоришь:</div></div></div>
-        <div class="mc-options" id="mc-c">
-          <div class="mc-option" onclick="checkMC(this,'mc-c',false,'c','c1')"><div class="mc-circle">a</div>¡Hasta mañana!</div>
-          <div class="mc-option" onclick="checkMC(this,'mc-c',true,'c','c2')"><div class="mc-circle">b</div>¡Hola! ¿Quién es?</div>
-          <div class="mc-option" onclick="checkMC(this,'mc-c',false,'c','c3')"><div class="mc-circle">c</div>¡Buenas noches! Adiós.</div>
-        </div>
-      </div>
+    <div class="sec-body">
+      <div class="words-bank" id="words-bank"></div>
+      <div id="fill-area"></div>
+      <button class="btn-check" onclick="checkFill()">Проверить / Comprobar ✓</button>
+      <div class="score-box" id="fill-score"></div>
     </div>
   </div>
 
-  <!-- 1.3 — Dialogue -->
+  <!-- SECTION 3: TRUE FALSE -->
   <div class="section">
-    <div class="section-header">
-      <span class="s-num">3</span>
-      <span class="s-title">Primer día de clase</span>
-      <span class="s-sub">Допиши диалог</span>
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div class="sec-title">¿Verdadero o Falso?</div>
+      <div class="sec-label">V/F · 6 pts</div>
     </div>
-    <p class="task-note">Нажми на слово, потом на пустое поле. Нажми на заполненное поле — слово вернётся.</p>
-    <div class="task-box">
-      <div class="answer-chips" id="chips-d3">
-        <span class="a-chip" onclick="placeChip(this,'d3')">Me llamo</span>
-        <span class="a-chip" onclick="placeChip(this,'d3')">Mucho gusto</span>
-        <span class="a-chip" onclick="placeChip(this,'d3')">Hola</span>
-        <span class="a-chip" onclick="placeChip(this,'d3')">Hasta mañana</span>
-        <span class="a-chip" onclick="placeChip(this,'d3')">¿Cómo te llamas?</span>
-        <span class="a-chip" onclick="placeChip(this,'d3')">Soy de</span>
-      </div>
-      <div style="border-left:3px solid var(--rose);padding:1rem 1.25rem;background:#fffcfa;border-radius:0 8px 8px 0">
-        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:12px">
-          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--brown-lt);font-weight:600;font-family:'Source Serif 4',serif">Prof.:</span>
-          <span style="font-family:'Playfair Display',serif;font-size:14px;color:var(--brown)">¡<span class="eq-blank" id="d3-1" onclick="removeChip(this,'d3')" data-answer="Hola"></span>! ¿<span class="eq-blank" id="d3-2" onclick="removeChip(this,'d3')" data-answer="¿Cómo te llamas?"></span></span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:12px">
-          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--brown-lt);font-weight:600;font-family:'Source Serif 4',serif">Tú:</span>
-          <span style="font-family:'Playfair Display',serif;font-size:14px;color:var(--brown)"><span class="eq-blank" id="d3-3" onclick="removeChip(this,'d3')" data-answer="Me llamo"></span> Amor. <span class="eq-blank" id="d3-4" onclick="removeChip(this,'d3')" data-answer="Soy de"></span> Rusia.</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:12px">
-          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--brown-lt);font-weight:600;font-family:'Source Serif 4',serif">Prof.:</span>
-          <span style="font-family:'Playfair Display',serif;font-size:14px;color:var(--brown)"><span class="eq-blank" id="d3-5" onclick="removeChip(this,'d3')" data-answer="Mucho gusto"></span>, Amor. Soy tu profesora.</span>
-        </div>
-        <div style="display:flex;gap:8px;align-items:baseline">
-          <span style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--brown-lt);font-weight:600;font-family:'Source Serif 4',serif">Prof.:</span>
-          <span style="font-family:'Playfair Display',serif;font-size:14px;color:var(--brown)">¡<span class="eq-blank" id="d3-6" onclick="removeChip(this,'d3')" data-answer="Hasta mañana"></span>!</span>
-        </div>
-      </div>
-      <div style="margin-top:12px">
-        <button class="check-btn" onclick="checkGroup('d3',['Hola','¿Cómo te llamas?','Me llamo','Soy de','Mucho gusto','Hasta mañana'])">Проверить ✓</button>
-        <button class="reset-btn" onclick="resetGroup('d3',6)">Сбросить</button>
-      </div>
+    <div class="sec-body">
+      <div class="hint">Как ты думаешь — правда или нет? / ¿Son verdad estas frases?</div>
+      <div id="tf-area"></div>
+      <button class="btn-check" onclick="checkTF()">Проверить / Comprobar ✓</button>
+      <div class="score-box" id="tf-score"></div>
     </div>
   </div>
 
-  <hr class="divider">
-
-  <!-- ═══ PARTE 2 ═══ -->
-  <div class="part-header">
-    <span class="part-badge">Parte 2</span>
-    <span class="part-title">Pronombres personales</span>
-    <span class="part-rule"></span>
-  </div>
-  <p class="part-desc">Личные местоимения — запоминаем и отрабатываем</p>
-
-  <!-- Reference table -->
+  <!-- SECTION 4: PERSONAL -->
   <div class="section">
-    <div class="section-header">
-      <span class="s-num">📋</span>
-      <span class="s-title">Tabla resumen — Таблица</span>
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div class="sec-title">Mis respuestas — твои ответы</div>
+      <div class="sec-label">Личные вопросы</div>
     </div>
-    <div class="task-box" style="padding:0;overflow:hidden;border-radius:8px">
-      <table class="pronoun-table">
-        <thead><tr><th></th><th>Singular</th><th>Plural</th></tr></thead>
-        <tbody>
-          <tr>
-            <td class="persona-cell">1ª persona</td>
-            <td><span class="pron">yo</span><br><span class="pron-ru">я</span></td>
-            <td><span class="pron">nosotros / nosotras</span><br><span class="pron-ru">мы</span></td>
-          </tr>
-          <tr>
-            <td class="persona-cell">2ª persona</td>
-            <td>
-              <span class="pron">tú</span><span class="note-pill i">informal</span><br><span class="pron-ru">ты</span>
-              <hr style="border:none;border-top:.5px solid var(--line);margin:6px 0">
-              <span class="pron formal">usted</span><span class="note-pill f">formal</span><br><span class="pron-ru">Вы</span>
-            </td>
-            <td>
-              <span class="pron">vosotros / vosotras</span><span class="note-pill i">informal</span><br><span class="pron-ru">вы (неформально)</span>
-              <hr style="border:none;border-top:.5px solid var(--line);margin:6px 0">
-              <span class="pron formal">ustedes</span><span class="note-pill f">formal</span><br><span class="pron-ru">вы (формально)</span>
-            </td>
-          </tr>
-          <tr>
-            <td class="persona-cell">3ª persona</td>
-            <td><span class="pron">él / ella</span><br><span class="pron-ru">он / она</span></td>
-            <td><span class="pron">ellos / ellas</span><br><span class="pron-ru">они</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="sec-body">
+      <div class="hint">Ответь о себе по-испански или по-русски. Нет правильного ответа — пиши честно! 🙂</div>
+      <div id="personal-area"></div>
     </div>
   </div>
 
-  <!-- 2.1 — Figures -->
-  <div class="section">
-    <div class="section-header">
-      <span class="s-num">4</span>
-      <span class="s-title">¿Qué pronombre es?</span>
-      <span class="s-sub">Напиши местоимение</span>
-    </div>
-    <p class="task-note">Посмотри на картинку — сколько человек? Напиши правильное местоимение.</p>
-    <div class="task-box">
-      <div class="figure-grid">
-        <div class="figure-card"><div class="figure-emoji">🧒</div><div class="given">yo</div><div class="pron-ru" style="font-size:10px;margin-top:2px">я (дано)</div></div>
-        <div class="figure-card"><div class="figure-emoji">👦</div><input class="figure-input" placeholder="…" id="fig2"><div class="pron-ru" style="font-size:10px;margin-top:2px">один мальчик</div></div>
-        <div class="figure-card"><div class="figure-emoji">👧👦</div><input class="figure-input" placeholder="…" id="fig3"><div class="pron-ru" style="font-size:10px;margin-top:2px">он и она</div></div>
-        <div class="figure-card"><div class="figure-emoji">👦👦👧</div><input class="figure-input" placeholder="…" id="fig4"><div class="pron-ru" style="font-size:10px;margin-top:2px">несколько — он(и) и она</div></div>
-      </div>
-      <div class="figure-grid bottom">
-        <div class="figure-card"><div class="figure-emoji">👩</div><input class="figure-input" placeholder="…" id="fig5"><div class="pron-ru" style="font-size:10px;margin-top:2px">одна девочка</div></div>
-        <div class="figure-card"><div class="figure-emoji">👧👧</div><input class="figure-input" placeholder="…" id="fig6"><div class="pron-ru" style="font-size:10px;margin-top:2px">только девочки</div></div>
-        <div class="figure-card"><div class="figure-emoji">🧒👧👦</div><input class="figure-input" placeholder="…" id="fig7"><div class="pron-ru" style="font-size:10px;margin-top:2px">я + ты + он</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2.2 — Combinations -->
-  <div class="section">
-    <div class="section-header">
-      <span class="s-num">5</span>
-      <span class="s-title">¿Yo + tú = ?</span>
-      <span class="s-sub">Составь местоимение из комбинации</span>
-    </div>
-    <p class="task-note">Нажми на слово в рамке, потом на пустое поле.</p>
-    <div class="task-box">
-      <div class="answer-chips" id="chips-eq">
-        <span class="a-chip" onclick="placeChip(this,'eq')">Nosotros/as</span>
-        <span class="a-chip" onclick="placeChip(this,'eq')">Vosotros/as</span>
-        <span class="a-chip" onclick="placeChip(this,'eq')">Ellos</span>
-        <span class="a-chip" onclick="placeChip(this,'eq')">Ellas</span>
-        <span class="a-chip" onclick="placeChip(this,'eq')">Ustedes</span>
-        <span class="a-chip" onclick="placeChip(this,'eq')">Ellos</span>
-      </div>
-      <div class="equation-list">
-        <div class="equation-row"><span class="eq-left">Yo + tú =</span><span class="eq-blank" id="eq-1" onclick="removeChip(this,'eq')" data-answer="Nosotros/as"></span></div>
-        <div class="equation-row"><span class="eq-left">Tú + tú =</span><span class="eq-blank" id="eq-2" onclick="removeChip(this,'eq')" data-answer="Vosotros/as"></span><span style="font-size:13px;color:var(--gray)">, ustedes</span></div>
-        <div class="equation-row"><span class="eq-left">Él + él =</span><span class="eq-blank" id="eq-3" onclick="removeChip(this,'eq')" data-answer="Ellos"></span></div>
-        <div class="equation-row"><span class="eq-left">Él + ella (masculino genérico) =</span><span class="eq-blank" id="eq-4" onclick="removeChip(this,'eq')" data-answer="Ellos"></span></div>
-        <div class="equation-row"><span class="eq-left">Ella + ella =</span><span class="eq-blank" id="eq-5" onclick="removeChip(this,'eq')" data-answer="Ellas"></span></div>
-        <div class="equation-row"><span class="eq-left">Usted + usted =</span><span class="eq-blank" id="eq-6" onclick="removeChip(this,'eq')" data-answer="Ustedes"></span></div>
-      </div>
-      <div style="margin-top:14px">
-        <button class="check-btn" onclick="checkGroup('eq',['Nosotros/as','Vosotros/as','Ellos','Ellos','Ellas','Ustedes'])">Проверить ✓</button>
-        <button class="reset-btn" onclick="resetGroup('eq',6)">Сбросить</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2.3 — Fill pronouns -->
-  <div class="section">
-    <div class="section-header">
-      <span class="s-num">6</span>
-      <span class="s-title">Completa con el pronombre</span>
-      <span class="s-sub">Вставь нужное местоимение</span>
-    </div>
-    <p class="task-note">Впиши правильное местоимение. Используй таблицу из раздела 📋.</p>
-    <div class="task-box">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="font-size:14px;font-family:'Playfair Display',serif;color:var(--brown)">1. <input type="text" id="pr1" style="border:none;border-bottom:1.5px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);width:110px;outline:none;padding:2px 4px"> soy de Rusia. <span style="font-size:11px;color:var(--gray);font-style:italic">(я)</span></div>
-        <div style="font-size:14px;font-family:'Playfair Display',serif;color:var(--brown)">2. <input type="text" id="pr2" style="border:none;border-bottom:1.5px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);width:110px;outline:none;padding:2px 4px"> eres mi amigo. <span style="font-size:11px;color:var(--gray);font-style:italic">(ты — неформально)</span></div>
-        <div style="font-size:14px;font-family:'Playfair Display',serif;color:var(--brown)">3. <input type="text" id="pr3" style="border:none;border-bottom:1.5px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);width:110px;outline:none;padding:2px 4px"> es la profesora. <span style="font-size:11px;color:var(--gray);font-style:italic">(она)</span></div>
-        <div style="font-size:14px;font-family:'Playfair Display',serif;color:var(--brown)">4. <input type="text" id="pr4" style="border:none;border-bottom:1.5px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);width:110px;outline:none;padding:2px 4px"> somos estudiantes. <span style="font-size:11px;color:var(--gray);font-style:italic">(мы)</span></div>
-        <div style="font-size:14px;font-family:'Playfair Display',serif;color:var(--brown)">5. <input type="text" id="pr5" style="border:none;border-bottom:1.5px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);width:110px;outline:none;padding:2px 4px"> son mis amigos. <span style="font-size:11px;color:var(--gray);font-style:italic">(они — смешанная группа)</span></div>
-        <div style="font-size:14px;font-family:'Playfair Display',serif;color:var(--brown)">6. <input type="text" id="pr6" style="border:none;border-bottom:1.5px solid var(--rose);background:transparent;font-family:'Playfair Display',serif;font-size:14px;color:var(--brown);width:110px;outline:none;padding:2px 4px"> es el director. <span style="font-size:11px;color:var(--gray);font-style:italic">(он)</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ANSWER KEY -->
-  <details class="answer-key">
-    <summary>🔑 Clave de respuestas — Ключ ответов (для преподавателя)</summary>
-    <div class="key-grid">
-      <div class="key-item"><strong>Tarea 1 — WhatsApp</strong>Пример: «¡Buenos días! Bien, gracias. ¿Y tú?» / «¡Buenas noches! ¡Hasta mañana!»</div>
-      <div class="key-item"><strong>Tarea 2 — Situaciones</strong>А → b &nbsp;·&nbsp; Б → c &nbsp;·&nbsp; В → b</div>
-      <div class="key-item"><strong>Tarea 3 — Diálogo</strong>Hola · ¿Cómo te llamas? · Me llamo · Soy de · Mucho gusto · Hasta mañana</div>
-      <div class="key-item"><strong>Tarea 4 — Figuras</strong>él · ellos · ellos · ella · ellas · nosotros/as</div>
-      <div class="key-item"><strong>Tarea 5 — Combinaciones</strong>Nosotros/as · Vosotros/as · Ellos · Ellos · Ellas · Ustedes</div>
-      <div class="key-item"><strong>Tarea 6 — Pronombres</strong>1. yo · 2. tú · 3. ella · 4. nosotros · 5. ellos · 6. él</div>
-    </div>
-  </details>
-
-  <!-- ═══ TELEGRAM SUBMIT ═══ -->
-  <div class="tg-block">
-    <h3>📬 Отправить результат преподавателю</h3>
-    <p>Когда выполнишь все задания — нажми кнопку. Результат придёт учителю в Telegram.</p>
-    <div class="score-preview" id="score-preview">
-      <span>Баллы:</span>
-      <span class="score-num" id="score-display">—</span>
-      <span id="score-total" style="color:#388e3c;font-size:12px"></span>
-    </div><br>
-    <button class="tg-submit" id="tg-btn" onclick="submitToTelegram()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
-      Отправить в Telegram
+  <!-- SEND TO TELEGRAM -->
+  <div class="send-wrap">
+    <div class="send-title">Отправить учителю / Enviar al profesor</div>
+    <div class="send-sub">Напиши своё имя и нажми кнопку — результаты придут учителю в Telegram</div>
+    <input class="student-input" id="student-name" type="text" placeholder="Твоё имя / Tu nombre...">
+    <button class="btn-send" onclick="sendToTelegram()" id="send-btn">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Отправить / Enviar
     </button>
-    <div class="tg-status" id="tg-status"></div>
+    <div class="status-msg" id="send-status"></div>
+  </div>
+
+  <div class="footer">
+    El estrés y la vida moderna · Español A2 · profeuli
   </div>
 
 </div>
 
 <script>
-const BOT_TOKEN = '8744714035:AAEE78twe02XJDiF2BRoBafH2FP34WJp3Sk';
-const CHAT_ID   = '396389345';
+const CHAT_ID = '396389345';
+const TOKEN = '8753603224:AAFKsdaT8qN05du_pdBUZ5j0S-v3I7FOLqo';
 
-// ── MC state ──
-const mcAnswers = { a: null, b: null, c: null };
+const VOCAB = [
+  { word: 'Estar quemado/a',   def: 'Estar muy cansado por trabajar demasiado' },
+  { word: 'Mente nublada',     def: 'No pensar con claridad; tener la cabeza confusa' },
+  { word: 'Sobrecarga',        def: 'Tener demasiadas cosas que hacer' },
+  { word: 'Bajada de energía', def: 'Sentirse muy cansado y sin fuerzas' },
+  { word: 'Auto sabotaje',     def: 'Impedir tu propio éxito por miedo' },
+  { word: 'Tiempo libre',      def: 'Momento para descansar o disfrutar' },
+  { word: 'Falta de descanso', def: 'No dormir o relajarse lo suficiente' },
+  { word: 'La ansiedad',       def: 'Sentirse nervioso o preocupado constantemente' },
+  { word: 'Mente llena',       def: 'Tener muchos pensamientos y no poder concentrarse' },
+  { word: 'Vida acelerada',    def: 'Vivir con prisa y poco tiempo para descansar' },
+];
 
-function checkMC(el, groupId, isCorrect, letter, optId) {
-  const group = document.getElementById(groupId);
-  const opts = group.querySelectorAll('.mc-option');
-  opts.forEach(o => o.onclick = null);
-  mcAnswers[letter] = isCorrect;
-  if (isCorrect) {
-    el.classList.add('correct');
-    el.querySelector('.mc-circle').textContent = '✓';
-  } else {
-    el.classList.add('wrong');
-    el.querySelector('.mc-circle').textContent = '✗';
-    opts.forEach(o => { if (o !== el) { o.classList.add('correct'); o.querySelector('.mc-circle').textContent = '✓'; }});
-  }
-  updateScore();
-}
+const FILL = [
+  { b: 'Muchas personas de hoy viven una ', k: 'vida acelerada',    a: ' y casi no descansan.' },
+  { b: 'Cuando tienes demasiado trabajo sientes una gran ', k: 'sobrecarga', a: ' mental.' },
+  { b: 'Después de muchas horas de trabajo sientes una ', k: 'bajada de energía', a: '.' },
+  { b: 'La ', k: 'falta de descanso', a: ' hace que el cuerpo no funcione bien.' },
+  { b: 'Con demasiados pensamientos aparece la ', k: 'mente llena', a: ' y es difícil concentrarse.' },
+  { b: 'Es importante tener ', k: 'tiempo libre', a: ' cada día para mantener el equilibrio.' },
+];
 
-// ── Chip placement ──
-let activeChip = null;
+const TF = [
+  { t: 'Muchas personas de hoy tienen mucho tiempo libre y descansan bien.',  a: false },
+  { t: 'La sobrecarga puede causar problemas físicos y mentales.',             a: true  },
+  { t: 'La mente nublada ayuda a tomar mejores decisiones.',                   a: false },
+  { t: 'El tiempo libre es necesario para una vida equilibrada.',              a: true  },
+  { t: 'El auto sabotaje significa ayudarse a uno mismo.',                     a: false },
+  { t: 'La ansiedad puede aparecer cuando hay demasiada presión.',             a: true  },
+];
 
-function placeChip(chip, group) {
-  if (activeChip && activeChip !== chip) activeChip.style.outline = '';
-  activeChip = chip;
-  chip.style.outline = '2px solid #c9a89a';
-}
+const PQ = [
+  '¿Tienes tiempo libre cada día? ¿Qué haces?',
+  '¿Sientes a veces sobrecarga o bajada de energía? ¿Cuándo?',
+  '¿Qué haces para relajarte cuando estás estresado/a?',
+  'En tu opinión, ¿qué es lo más importante para una vida tranquila?',
+];
 
-function removeChip(blank, group) {
-  if (blank.classList.contains('filled')) {
-    const chipText = blank.textContent.trim();
-    blank.textContent = '';
-    blank.classList.remove('filled','correct-fill','wrong-fill');
-    document.querySelectorAll(`#chips-${group} .a-chip`).forEach(c => {
-      if (c.textContent.trim() === chipText && c.classList.contains('used')) {
-        c.classList.remove('used');
-        c.onclick = () => placeChip(c, group);
-      }
-    });
-    updateScore();
-    return;
-  }
-  if (!activeChip) return;
-  blank.textContent = activeChip.textContent.trim();
-  blank.classList.add('filled');
-  activeChip.classList.add('used');
-  activeChip.style.outline = '';
-  activeChip = null;
-  updateScore();
-}
+function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+const shuffledDefs = shuffle(VOCAB.map(v => v.def));
 
-function checkGroup(group, answers) {
-  let correct = 0;
-  for (let i = 1; i <= answers.length; i++) {
-    const blank = document.getElementById(`${group}-${i}`);
-    if (!blank) continue;
-    const userAns = blank.textContent.trim().toLowerCase();
-    const correctAns = answers[i-1].toLowerCase();
-    blank.classList.remove('correct-fill','wrong-fill');
-    if (userAns === correctAns) { blank.classList.add('correct-fill'); correct++; }
-    else if (blank.classList.contains('filled')) blank.classList.add('wrong-fill');
-  }
-  updateScore();
-  return correct;
-}
-
-function resetGroup(group, n) {
-  for (let i = 1; i <= n; i++) {
-    const blank = document.getElementById(`${group}-${i}`);
-    if (!blank) continue;
-    blank.textContent = '';
-    blank.classList.remove('filled','correct-fill','wrong-fill');
-  }
-  document.querySelectorAll(`#chips-${group} .a-chip`).forEach(c => {
-    c.classList.remove('used');
-    c.style.outline = '';
-    c.onclick = () => placeChip(c, group);
+// BUILD MATCH
+(function() {
+  const area = document.getElementById('match-area');
+  VOCAB.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    const opts = shuffledDefs.map(d => `<option value="${d.replace(/"/g,'&quot;')}">${d}</option>`).join('');
+    row.innerHTML = `
+      <div class="match-word">${item.word}</div>
+      <select class="match-sel" id="ms_${i}">
+        <option value="">— elegir —</option>${opts}
+      </select>
+      <div class="match-indicator" id="mi_${i}"></div>`;
+    area.appendChild(row);
   });
-  activeChip = null;
-  updateScore();
+})();
+
+// BUILD FILL
+(function() {
+  const bank = document.getElementById('words-bank');
+  bank.innerHTML = FILL.map(f => `<span class="word-tag">${f.k}</span>`).join('');
+  const area = document.getElementById('fill-area');
+  FILL.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'fill-row';
+    d.innerHTML = `<div class="fill-sent"><span class="num-label">${i+1}.</span>${item.b}<input class="fill-input" id="fi_${i}" type="text" placeholder="...">${item.a}</div>`;
+    area.appendChild(d);
+  });
+})();
+
+// BUILD TF
+(function() {
+  const area = document.getElementById('tf-area');
+  TF.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'tf-row';
+    d.innerHTML = `
+      <div class="tf-num">${i+1}</div>
+      <div class="tf-text">${item.t}</div>
+      <div class="tf-btns">
+        <button class="tf-btn" id="tfv_${i}" onclick="pickTF(${i},true)">V</button>
+        <button class="tf-btn" id="tff_${i}" onclick="pickTF(${i},false)">F</button>
+      </div>`;
+    area.appendChild(d);
+  });
+})();
+
+// BUILD PERSONAL
+(function() {
+  const area = document.getElementById('personal-area');
+  PQ.forEach((q, i) => {
+    const d = document.createElement('div');
+    d.className = 'pq-wrap';
+    d.innerHTML = `
+      <div class="pq-label"><div class="pq-num">${i+1}</div><span>${q}</span></div>
+      <textarea class="pq-input" id="pq_${i}" placeholder="Tu respuesta..." rows="2"></textarea>`;
+    area.appendChild(d);
+  });
+})();
+
+const tfPicked = {};
+function pickTF(i, val) {
+  tfPicked[i] = val;
+  document.getElementById(`tfv_${i}`).className = 'tf-btn' + (val === true  ? ' sel-v' : '');
+  document.getElementById(`tff_${i}`).className = 'tf-btn' + (val === false ? ' sel-f' : '');
 }
 
-// ── Score calculation ──
-function calcScore() {
-  let score = 0, total = 0;
-  // T2 — MC (3 pts)
-  total += 3;
-  ['a','b','c'].forEach(k => { if (mcAnswers[k] === true) score++; });
-  // T3 — dialogue (6 pts)
-  total += 6;
-  const d3ans = ['Hola','¿Cómo te llamas?','Me llamo','Soy de','Mucho gusto','Hasta mañana'];
-  for (let i=1;i<=6;i++) {
-    const b = document.getElementById(`d3-${i}`);
-    if (b && b.textContent.trim().toLowerCase() === d3ans[i-1].toLowerCase()) score++;
-  }
-  // T5 — combinations (6 pts)
-  total += 6;
-  const eqans = ['Nosotros/as','Vosotros/as','Ellos','Ellos','Ellas','Ustedes'];
-  for (let i=1;i<=6;i++) {
-    const b = document.getElementById(`eq-${i}`);
-    if (b && b.textContent.trim().toLowerCase() === eqans[i-1].toLowerCase()) score++;
-  }
-  // T6 — pronouns (6 pts)
-  total += 6;
-  const prans = ['yo','tú','ella','nosotros','ellos','él'];
-  for (let i=1;i<=6;i++) {
-    const inp = document.getElementById(`pr${i}`);
-    if (inp && inp.value.trim().toLowerCase() === prans[i-1].toLowerCase()) score++;
-  }
-  return { score, total };
+function checkMatch() {
+  let ok = 0;
+  VOCAB.forEach((item, i) => {
+    const v = document.getElementById(`ms_${i}`).value;
+    const ind = document.getElementById(`mi_${i}`);
+    if (v === item.def) {
+      ind.textContent = '✓'; ind.style.cssText = 'background:#e8f4d8;color:#2d5a0e;'; ok++;
+    } else if (!v) {
+      ind.textContent = ''; ind.style.cssText = '';
+    } else {
+      ind.textContent = '✗'; ind.style.cssText = 'background:#faeaea;color:#8a2020;';
+    }
+  });
+  const b = document.getElementById('match-score');
+  b.style.display = 'block';
+  b.innerHTML = `<div class="score-num">${ok}/${VOCAB.length}</div><div class="score-txt">правильных ответов</div>`;
 }
 
-function updateScore() {
-  const { score, total } = calcScore();
-  document.getElementById('score-display').textContent = score;
-  document.getElementById('score-total').textContent = `/ ${total}`;
-}
-updateScore();
-
-// ── Collect all answers ──
-function collectAnswers() {
-  const name   = document.getElementById('student-name').value.trim() || 'Без имени';
-  const fecha  = document.getElementById('student-date').value.trim() || '—';
-  const { score, total } = calcScore();
-
-  const chat1  = document.getElementById('chat1').value.trim() || '(пусто)';
-  const chat2  = document.getElementById('chat2').value.trim() || '(пусто)';
-  const mc = {
-    a: mcAnswers.a === true ? '✅' : mcAnswers.a === false ? '❌' : '○',
-    b: mcAnswers.b === true ? '✅' : mcAnswers.b === false ? '❌' : '○',
-    c: mcAnswers.c === true ? '✅' : mcAnswers.c === false ? '❌' : '○'
-  };
-
-  const d3Labels = ['Hola','¿Cómo te llamas?','Me llamo','Soy de','Mucho gusto','Hasta mañana'];
-  const d3Rows = [];
-  for (let i=1;i<=6;i++) {
-    const b = document.getElementById(`d3-${i}`);
-    const val = b ? b.textContent.trim() : '—';
-    const correct = d3Labels[i-1];
-    const ok = val.toLowerCase() === correct.toLowerCase();
-    d3Rows.push(`  ${i}. ${val || '(пусто)'} ${ok ? '✅' : val ? '❌ (→ '+correct+')' : '○'}`);
-  }
-
-  const eqLabels = ['Nosotros/as','Vosotros/as','Ellos','Ellos','Ellas','Ustedes'];
-  const eqTexts  = ['Yo + tú','Tú + tú','Él + él','Él + ella','Ella + ella','Usted + usted'];
-  const eqRows = [];
-  for (let i=1;i<=6;i++) {
-    const b = document.getElementById(`eq-${i}`);
-    const val = b ? b.textContent.trim() : '—';
-    const correct = eqLabels[i-1];
-    const ok = val.toLowerCase() === correct.toLowerCase();
-    eqRows.push(`  ${eqTexts[i-1]} = ${val || '(пусто)'} ${ok ? '✅' : val ? '❌ (→ '+correct+')' : '○'}`);
-  }
-
-  const prLabels = ['yo','tú','ella','nosotros','ellos','él'];
-  const prSents  = ['___ soy de Rusia','___ eres mi amigo','___ es la profesora','___ somos estudiantes','___ son mis amigos','___ es el director'];
-  const prRows = [];
-  for (let i=1;i<=6;i++) {
-    const inp = document.getElementById(`pr${i}`);
-    const val = inp ? inp.value.trim() : '—';
-    const correct = prLabels[i-1];
-    const ok = val.toLowerCase() === correct.toLowerCase();
-    prRows.push(`  ${i}. ${prSents[i-1].replace('___', val||'(пусто)')} ${ok ? '✅' : val ? '❌ (→ '+correct+')' : '○'}`);
-  }
-
-  const pct = Math.round(score/total*100);
-  const emoji = pct === 100 ? '🌟' : pct >= 75 ? '👍' : pct >= 50 ? '💪' : '📝';
-
-  return `${emoji} *Tarea para casa — A0*
-👤 Ученик: *${name}*
-📅 Дата: ${fecha}
-📊 Результат: *${score} / ${total}* (${pct}%)
-
-━━━━━━━━━━━━━━━━━━━━
-*Часть 1 — Saludos y despedidas*
-
-📱 Задание 1 — WhatsApp:
-  Ответ 1: ${chat1}
-  Ответ 2: ${chat2}
-
-🎯 Задание 2 — Ситуации (тест):
-  А: ${mc.a}  Б: ${mc.b}  В: ${mc.c}
-
-💬 Задание 3 — Диалог:
-${d3Rows.join('\n')}
-
-━━━━━━━━━━━━━━━━━━━━
-*Часть 2 — Pronombres personales*
-
-🧩 Задание 5 — Комбинации:
-${eqRows.join('\n')}
-
-✏️ Задание 6 — Вставить местоимение:
-${prRows.join('\n')}`;
+function checkFill() {
+  let ok = 0; const errs = [];
+  FILL.forEach((item, i) => {
+    const v = document.getElementById(`fi_${i}`).value.trim().toLowerCase();
+    const inp = document.getElementById(`fi_${i}`);
+    if (v === item.k.toLowerCase()) {
+      inp.style.borderBottomColor = '#2d5a0e'; inp.style.color = '#2d5a0e'; ok++;
+    } else {
+      inp.style.borderBottomColor = '#8a2020'; inp.style.color = '#8a2020';
+      if (v) errs.push(`${i+1}: «${v}» → правильно: «${item.k}»`);
+    }
+  });
+  const b = document.getElementById('fill-score');
+  b.style.display = 'block';
+  b.innerHTML = `<div class="score-num">${ok}/${FILL.length}</div><div class="score-txt">правильных ответов</div>`
+    + errs.map(e => `<div class="result-line fail">${e}</div>`).join('');
 }
 
-// ── Send to Telegram ──
-async function submitToTelegram() {
-  const name = document.getElementById('student-name').value.trim();
-  if (!name) {
-    document.getElementById('tg-status').className = 'tg-status err';
-    document.getElementById('tg-status').textContent = '⚠️ Напиши своё имя в поле «Nombre» перед отправкой!';
-    document.getElementById('student-name').focus();
-    return;
-  }
+function checkTF() {
+  let ok = 0; const errs = [];
+  TF.forEach((item, i) => {
+    const ans = tfPicked[i];
+    if (ans === undefined) return;
+    if (ans === item.a) ok++;
+    else errs.push(`Фраза ${i+1}: правильно — ${item.a ? 'Verdadero' : 'Falso'}`);
+  });
+  const b = document.getElementById('tf-score');
+  b.style.display = 'block';
+  b.innerHTML = `<div class="score-num">${ok}/${TF.length}</div><div class="score-txt">правильных ответов</div>`
+    + errs.map(e => `<div class="result-line fail">${e}</div>`).join('');
+}
 
-  const btn = document.getElementById('tg-btn');
-  const status = document.getElementById('tg-status');
+async function sendToTelegram() {
+  const btn = document.getElementById('send-btn');
+  const status = document.getElementById('send-status');
+  const name = document.getElementById('student-name').value.trim() || 'Ученик';
+
   btn.disabled = true;
-  btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Отправляю…';
-  status.className = 'tg-status sending';
-  status.textContent = 'Отправляю результат…';
+  status.textContent = 'Отправляю...';
+  status.className = 'status-msg';
 
-  const text = collectAnswers();
+  let mScore = 0, fScore = 0, tScore = 0;
+  let mLines = '', fLines = '', tLines = '', pLines = '';
+
+  VOCAB.forEach((item, i) => {
+    const v = document.getElementById(`ms_${i}`)?.value || '—';
+    const ok = v === item.def; if (ok) mScore++;
+    mLines += `${ok?'✅':'❌'} ${item.word}\n`;
+  });
+
+  FILL.forEach((item, i) => {
+    const v = document.getElementById(`fi_${i}`)?.value.trim() || '—';
+    const ok = v.toLowerCase() === item.k.toLowerCase(); if (ok) fScore++;
+    fLines += `${ok?'✅':'❌'} «${v}»${ok?'':' → '+item.k}\n`;
+  });
+
+  TF.forEach((item, i) => {
+    const ans = tfPicked[i];
+    if (ans === undefined) { tLines += `— Фраза ${i+1}: нет ответа\n`; return; }
+    const ok = ans === item.a; if (ok) tScore++;
+    tLines += `${ok?'✅':'❌'} Фраза ${i+1}: ${ans?'V':'F'}${ok?'':' → '+(item.a?'V':'F')}\n`;
+  });
+
+  PQ.forEach((q, i) => {
+    const v = document.getElementById(`pq_${i}`)?.value.trim() || '—';
+    pLines += `${i+1}. ${q}\n→ ${v}\n\n`;
+  });
+
+  const total = mScore + fScore + tScore;
+  const max = VOCAB.length + FILL.length + TF.length;
+
+  const msg = `📚 Д/З: «El estrés y la vida moderna» · A2\n👤 ${name}\n📊 Итого: ${total}/${max}\n\n`
+    + `1️⃣ СООТВЕТСТВИЕ (${mScore}/${VOCAB.length}):\n${mLines}\n`
+    + `2️⃣ ВСТАВЬ СЛОВО (${fScore}/${FILL.length}):\n${fLines}\n`
+    + `3️⃣ V/F (${tScore}/${TF.length}):\n${tLines}\n`
+    + `4️⃣ ЛИЧНЫЕ ОТВЕТЫ:\n${pLines}`;
 
   try {
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: 'Markdown' })
+      body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
     });
-    const data = await res.json();
-    if (data.ok) {
-      status.className = 'tg-status ok';
-      status.textContent = '✅ Отправлено! Преподаватель получил твои ответы.';
-      btn.innerHTML = '✅ Отправлено';
-      btn.style.background = '#388e3c';
-    } else {
-      throw new Error(data.description || 'Ошибка API');
-    }
-  } catch (e) {
-    status.className = 'tg-status err';
-    status.textContent = '❌ Ошибка отправки: ' + e.message;
+    const d = await r.json();
+    if (d.ok) {
+      status.textContent = '✓ Отправлено учителю!';
+      status.className = 'status-msg ok';
+    } else throw new Error(d.description);
+  } catch(e) {
+    status.textContent = '⚠ Ошибка: ' + e.message;
+    status.className = 'status-msg err';
     btn.disabled = false;
-    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg> Попробовать снова';
   }
 }
-
-// live score update on typing
-document.querySelectorAll('input[id^="pr"]').forEach(inp => inp.addEventListener('input', updateScore));
-document.querySelectorAll('input[id^="chat"]').forEach(inp => inp.addEventListener('input', updateScore));
 </script>
 </body>
 </html>
