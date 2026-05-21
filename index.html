@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarea: El estrés y la vida moderna · A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dusty: #c4aec4;
+    --dusty-light: #f5eef5;
+    --dusty-mid: #e5d5e5;
+    --dusty-dark: #b09ab0;
+    --ink: #221833;
+    --ink-mid: #5a4870;
+    --ink-light: #8a7a9a;
+    --accent: #7a5a8a;
+    --accent-light: #9a7aaa;
+    --correct: #2d5a0e;
+    --correct-bg: #e8f4d8;
+    --wrong: #8a2020;
+    --wrong-bg: #faeaea;
+    --gold: #9a6010;
+    --gold-bg: #fdf2dc;
+    --gold-border: #d4a040;
+    --page-bg: #faf7f5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding: 2rem 2.5rem;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid var(--dusty);
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent), var(--dusty-dark), var(--accent-light));
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header .sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    font-style: italic;
+  }
+  .header-deco {
+    font-size: 72px;
+    opacity: 0.12;
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dusty-mid);
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-light);
+  }
+  .meta-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--dusty);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.1s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sec-head {
+    background: var(--dusty-mid);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--dusty);
+  }
+  .sec-num {
+    background: var(--accent);
+    color: #fff;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sec-label {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ink-light);
+    font-style: italic;
+    background: rgba(255,255,255,0.6);
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--dusty);
+  }
+  .sec-body {
+    padding: 20px 22px;
+  }
+
+  /* ── HINT ── */
+  .hint {
+    background: var(--dusty-light);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    font-style: italic;
+    margin-bottom: 16px;
+    border: 1px solid var(--dusty-mid);
+    line-height: 1.5;
+  }
+
+  /* ── MATCH ── */
+  .match-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .match-word {
+    background: var(--dusty-mid);
+    border-radius: 22px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--ink);
+    font-style: italic;
+    min-width: 155px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    border: 1px solid var(--dusty);
+    flex-shrink: 0;
+  }
+  .match-sel {
+    flex: 1;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    border: 1px solid var(--dusty);
+    border-radius: 9px;
+    color: var(--ink);
+    background: #fff;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7a9a' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+    transition: border-color 0.15s;
+  }
+  .match-sel:focus { outline: none; border-color: var(--accent); }
+  .match-indicator {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+
+  /* ── WORD BANK ── */
+  .words-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: var(--dusty-light);
+    border-radius: 10px;
+    border: 1px solid var(--dusty-mid);
+  }
+  .word-tag {
+    background: #fff;
+    border: 1px solid var(--dusty);
+    border-radius: 22px;
+    padding: 4px 13px;
+    font-size: 12.5px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    color: var(--ink);
+  }
+
+  /* ── FILL IN ── */
+  .fill-row { margin-bottom: 12px; }
+  .fill-sent {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 2;
+  }
+  .num-label {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .fill-input {
+    border: none;
+    border-bottom: 2px solid var(--accent);
+    background: transparent;
+    padding: 1px 6px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink);
+    width: 155px;
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .fill-input:focus { outline: none; border-bottom-color: var(--ink); }
+
+  /* ── TRUE FALSE ── */
+  .tf-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 11px 14px;
+    background: var(--dusty-light);
+    border-radius: 10px;
+    border: 1px solid var(--dusty-mid);
+    transition: background 0.2s;
+  }
+  .tf-num {
+    background: var(--accent);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tf-text {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .tf-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .tf-btn {
+    padding: 5px 14px;
+    border: 1px solid var(--dusty);
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: var(--ink-mid);
+    font-family: 'Source Serif 4', serif;
+    transition: all 0.15s;
+  }
+  .tf-btn:hover { background: var(--dusty-mid); }
+  .tf-btn.sel-v { background: var(--correct-bg); border-color: var(--correct); color: var(--correct); }
+  .tf-btn.sel-f { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong); }
+
+  /* ── PERSONAL ── */
+  .pq-wrap { margin-bottom: 12px; }
+  .pq-label {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 7px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .pq-num {
+    background: var(--dusty-mid);
+    color: var(--accent);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border: 1px solid var(--dusty);
+  }
+  .pq-input {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid var(--dusty);
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: 'Source Serif 4', serif;
+    color: var(--ink);
+    background: #fff;
+    resize: vertical;
+    min-height: 54px;
+    transition: border-color 0.15s;
+    line-height: 1.5;
+  }
+  .pq-input:focus { outline: none; border-color: var(--accent); }
+
+  /* ── BUTTONS ── */
+  .btn-check {
+    width: 100%;
+    padding: 11px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-check:hover { background: var(--ink); }
+  .btn-check:active { transform: scale(0.99); }
+
+  .send-wrap {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--dusty);
+    padding: 20px 22px;
+    margin-top: 0.5rem;
+    animation: fadeUp 0.4s 0.25s ease both;
+  }
+  .send-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .send-sub {
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .student-input {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid var(--dusty);
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: 'Source Serif 4', serif;
+    color: var(--ink);
+    background: #fff;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .student-input:focus { outline: none; border-color: var(--accent); }
+
+  .btn-send {
+    width: 100%;
+    padding: 13px;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-send:hover { background: var(--accent); }
+  .btn-send:active { transform: scale(0.99); }
+  .btn-send:disabled { opacity: 0.45; cursor: default; }
+  .btn-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* ── SCORE BOX ── */
+  .score-box {
+    display: none;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-top: 10px;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .score-txt { font-size: 12.5px; color: var(--ink-mid); margin-top: 2px; }
+  .result-line {
+    font-size: 12px;
+    margin-top: 5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    line-height: 1.4;
+  }
+  .result-line.fail { background: var(--wrong-bg); color: var(--wrong); }
+
+  /* ── STATUS ── */
+  .status-msg {
+    font-size: 13px;
+    color: var(--ink-light);
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+    min-height: 20px;
+  }
+  .status-msg.ok { color: var(--correct); font-weight: 600; font-style: normal; }
+  .status-msg.err { color: var(--wrong); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-light);
+    margin-top: 2rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 520px) {
+    .header h1 { font-size: 24px; }
+    .header-deco { display: none; }
+    .match-row { flex-wrap: wrap; }
+    .match-word { min-width: 100%; }
+    .match-sel { min-width: 100%; }
+    .tf-btns { flex-direction: column; gap: 4px; }
+    .tf-btn { padding: 4px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-tag">Tarea para casa · A2</div>
+        <h1>El estrés y la vida moderna</h1>
+        <div class="sub">Preparación para la lectura del próximo día</div>
+      </div>
+      <div class="header-deco">🌿</div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><div class="meta-dot"></div> 4 ejercicios</div>
+      <div class="meta-item"><div class="meta-dot"></div> 26 puntos en total</div>
+      <div class="meta-item"><div class="meta-dot"></div> Vocabulario + conversación</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: MATCH -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div class="sec-title">Vocabulario — соедини слово и значение</div>
+      <div class="sec-label">Match · 10 pts</div>
+    </div>
+    <div class="sec-body">
+      <div class="hint">Соедини каждое слово с его определением. / Une cada palabra con su definición.</div>
+      <div id="match-area"></div>
+      <button class="btn-check" onclick="checkMatch()">Проверить / Comprobar ✓</button>
+      <div class="score-box" id="match-score"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: FILL IN -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div class="sec-title">Rellena los huecos — вставь слово</div>
+      <div class="sec-label">Fill in · 6 pts</div>
+    </div>
+    <div class="sec-body">
+      <div class="words-bank" id="words-bank"></div>
+      <div id="fill-area"></div>
+      <button class="btn-check" onclick="checkFill()">Проверить / Comprobar ✓</button>
+      <div class="score-box" id="fill-score"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: TRUE FALSE -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div class="sec-title">¿Verdadero o Falso?</div>
+      <div class="sec-label">V/F · 6 pts</div>
+    </div>
+    <div class="sec-body">
+      <div class="hint">Как ты думаешь — правда или нет? / ¿Son verdad estas frases?</div>
+      <div id="tf-area"></div>
+      <button class="btn-check" onclick="checkTF()">Проверить / Comprobar ✓</button>
+      <div class="score-box" id="tf-score"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: PERSONAL -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div class="sec-title">Mis respuestas — твои ответы</div>
+      <div class="sec-label">Личные вопросы</div>
+    </div>
+    <div class="sec-body">
+      <div class="hint">Ответь о себе по-испански или по-русски. Нет правильного ответа — пиши честно! 🙂</div>
+      <div id="personal-area"></div>
+    </div>
+  </div>
+
+  <!-- SEND TO TELEGRAM -->
+  <div class="send-wrap">
+    <div class="send-title">Отправить учителю / Enviar al profesor</div>
+    <div class="send-sub">Напиши своё имя и нажми кнопку — результаты придут учителю в Telegram</div>
+    <input class="student-input" id="student-name" type="text" placeholder="Твоё имя / Tu nombre...">
+    <button class="btn-send" onclick="sendToTelegram()" id="send-btn">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Отправить / Enviar
+    </button>
+    <div class="status-msg" id="send-status"></div>
+  </div>
+
+  <div class="footer">
+    El estrés y la vida moderna · Español A2 · profeuli
+  </div>
+
+</div>
+
+<script>
+const CHAT_ID = '396389345';
+const TOKEN = '8753603224:AAFKsdaT8qN05du_pdBUZ5j0S-v3I7FOLqo';
+
+const VOCAB = [
+  { word: 'Estar quemado/a',   def: 'Estar muy cansado por trabajar demasiado' },
+  { word: 'Mente nublada',     def: 'No pensar con claridad; tener la cabeza confusa' },
+  { word: 'Sobrecarga',        def: 'Tener demasiadas cosas que hacer' },
+  { word: 'Bajada de energía', def: 'Sentirse muy cansado y sin fuerzas' },
+  { word: 'Auto sabotaje',     def: 'Impedir tu propio éxito por miedo' },
+  { word: 'Tiempo libre',      def: 'Momento para descansar o disfrutar' },
+  { word: 'Falta de descanso', def: 'No dormir o relajarse lo suficiente' },
+  { word: 'La ansiedad',       def: 'Sentirse nervioso o preocupado constantemente' },
+  { word: 'Mente llena',       def: 'Tener muchos pensamientos y no poder concentrarse' },
+  { word: 'Vida acelerada',    def: 'Vivir con prisa y poco tiempo para descansar' },
+];
+
+const FILL = [
+  { b: 'Muchas personas de hoy viven una ', k: 'vida acelerada',    a: ' y casi no descansan.' },
+  { b: 'Cuando tienes demasiado trabajo sientes una gran ', k: 'sobrecarga', a: ' mental.' },
+  { b: 'Después de muchas horas de trabajo sientes una ', k: 'bajada de energía', a: '.' },
+  { b: 'La ', k: 'falta de descanso', a: ' hace que el cuerpo no funcione bien.' },
+  { b: 'Con demasiados pensamientos aparece la ', k: 'mente llena', a: ' y es difícil concentrarse.' },
+  { b: 'Es importante tener ', k: 'tiempo libre', a: ' cada día para mantener el equilibrio.' },
+];
+
+const TF = [
+  { t: 'Muchas personas de hoy tienen mucho tiempo libre y descansan bien.',  a: false },
+  { t: 'La sobrecarga puede causar problemas físicos y mentales.',             a: true  },
+  { t: 'La mente nublada ayuda a tomar mejores decisiones.',                   a: false },
+  { t: 'El tiempo libre es necesario para una vida equilibrada.',              a: true  },
+  { t: 'El auto sabotaje significa ayudarse a uno mismo.',                     a: false },
+  { t: 'La ansiedad puede aparecer cuando hay demasiada presión.',             a: true  },
+];
+
+const PQ = [
+  '¿Tienes tiempo libre cada día? ¿Qué haces?',
+  '¿Sientes a veces sobrecarga o bajada de energía? ¿Cuándo?',
+  '¿Qué haces para relajarte cuando estás estresado/a?',
+  'En tu opinión, ¿qué es lo más importante para una vida tranquila?',
+];
+
+function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+const shuffledDefs = shuffle(VOCAB.map(v => v.def));
+
+// BUILD MATCH
+(function() {
+  const area = document.getElementById('match-area');
+  VOCAB.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    const opts = shuffledDefs.map(d => `<option value="${d.replace(/"/g,'&quot;')}">${d}</option>`).join('');
+    row.innerHTML = `
+      <div class="match-word">${item.word}</div>
+      <select class="match-sel" id="ms_${i}">
+        <option value="">— elegir —</option>${opts}
+      </select>
+      <div class="match-indicator" id="mi_${i}"></div>`;
+    area.appendChild(row);
+  });
+})();
+
+// BUILD FILL
+(function() {
+  const bank = document.getElementById('words-bank');
+  bank.innerHTML = FILL.map(f => `<span class="word-tag">${f.k}</span>`).join('');
+  const area = document.getElementById('fill-area');
+  FILL.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'fill-row';
+    d.innerHTML = `<div class="fill-sent"><span class="num-label">${i+1}.</span>${item.b}<input class="fill-input" id="fi_${i}" type="text" placeholder="...">${item.a}</div>`;
+    area.appendChild(d);
+  });
+})();
+
+// BUILD TF
+(function() {
+  const area = document.getElementById('tf-area');
+  TF.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'tf-row';
+    d.innerHTML = `
+      <div class="tf-num">${i+1}</div>
+      <div class="tf-text">${item.t}</div>
+      <div class="tf-btns">
+        <button class="tf-btn" id="tfv_${i}" onclick="pickTF(${i},true)">V</button>
+        <button class="tf-btn" id="tff_${i}" onclick="pickTF(${i},false)">F</button>
+      </div>`;
+    area.appendChild(d);
+  });
+})();
+
+// BUILD PERSONAL
+(function() {
+  const area = document.getElementById('personal-area');
+  PQ.forEach((q, i) => {
+    const d = document.createElement('div');
+    d.className = 'pq-wrap';
+    d.innerHTML = `
+      <div class="pq-label"><div class="pq-num">${i+1}</div><span>${q}</span></div>
+      <textarea class="pq-input" id="pq_${i}" placeholder="Tu respuesta..." rows="2"></textarea>`;
+    area.appendChild(d);
+  });
+})();
+
+const tfPicked = {};
+function pickTF(i, val) {
+  tfPicked[i] = val;
+  document.getElementById(`tfv_${i}`).className = 'tf-btn' + (val === true  ? ' sel-v' : '');
+  document.getElementById(`tff_${i}`).className = 'tf-btn' + (val === false ? ' sel-f' : '');
+}
+
+function checkMatch() {
+  let ok = 0;
+  VOCAB.forEach((item, i) => {
+    const v = document.getElementById(`ms_${i}`).value;
+    const ind = document.getElementById(`mi_${i}`);
+    if (v === item.def) {
+      ind.textContent = '✓'; ind.style.cssText = 'background:#e8f4d8;color:#2d5a0e;'; ok++;
+    } else if (!v) {
+      ind.textContent = ''; ind.style.cssText = '';
+    } else {
+      ind.textContent = '✗'; ind.style.cssText = 'background:#faeaea;color:#8a2020;';
+    }
+  });
+  const b = document.getElementById('match-score');
+  b.style.display = 'block';
+  b.innerHTML = `<div class="score-num">${ok}/${VOCAB.length}</div><div class="score-txt">правильных ответов</div>`;
+}
+
+function checkFill() {
+  let ok = 0; const errs = [];
+  FILL.forEach((item, i) => {
+    const v = document.getElementById(`fi_${i}`).value.trim().toLowerCase();
+    const inp = document.getElementById(`fi_${i}`);
+    if (v === item.k.toLowerCase()) {
+      inp.style.borderBottomColor = '#2d5a0e'; inp.style.color = '#2d5a0e'; ok++;
+    } else {
+      inp.style.borderBottomColor = '#8a2020'; inp.style.color = '#8a2020';
+      if (v) errs.push(`${i+1}: «${v}» → правильно: «${item.k}»`);
+    }
+  });
+  const b = document.getElementById('fill-score');
+  b.style.display = 'block';
+  b.innerHTML = `<div class="score-num">${ok}/${FILL.length}</div><div class="score-txt">правильных ответов</div>`
+    + errs.map(e => `<div class="result-line fail">${e}</div>`).join('');
+}
+
+function checkTF() {
+  let ok = 0; const errs = [];
+  TF.forEach((item, i) => {
+    const ans = tfPicked[i];
+    if (ans === undefined) return;
+    if (ans === item.a) ok++;
+    else errs.push(`Фраза ${i+1}: правильно — ${item.a ? 'Verdadero' : 'Falso'}`);
+  });
+  const b = document.getElementById('tf-score');
+  b.style.display = 'block';
+  b.innerHTML = `<div class="score-num">${ok}/${TF.length}</div><div class="score-txt">правильных ответов</div>`
+    + errs.map(e => `<div class="result-line fail">${e}</div>`).join('');
+}
+
+async function sendToTelegram() {
+  const btn = document.getElementById('send-btn');
+  const status = document.getElementById('send-status');
+  const name = document.getElementById('student-name').value.trim() || 'Ученик';
+
+  btn.disabled = true;
+  status.textContent = 'Отправляю...';
+  status.className = 'status-msg';
+
+  let mScore = 0, fScore = 0, tScore = 0;
+  let mLines = '', fLines = '', tLines = '', pLines = '';
+
+  VOCAB.forEach((item, i) => {
+    const v = document.getElementById(`ms_${i}`)?.value || '—';
+    const ok = v === item.def; if (ok) mScore++;
+    mLines += `${ok?'✅':'❌'} ${item.word}\n`;
+  });
+
+  FILL.forEach((item, i) => {
+    const v = document.getElementById(`fi_${i}`)?.value.trim() || '—';
+    const ok = v.toLowerCase() === item.k.toLowerCase(); if (ok) fScore++;
+    fLines += `${ok?'✅':'❌'} «${v}»${ok?'':' → '+item.k}\n`;
+  });
+
+  TF.forEach((item, i) => {
+    const ans = tfPicked[i];
+    if (ans === undefined) { tLines += `— Фраза ${i+1}: нет ответа\n`; return; }
+    const ok = ans === item.a; if (ok) tScore++;
+    tLines += `${ok?'✅':'❌'} Фраза ${i+1}: ${ans?'V':'F'}${ok?'':' → '+(item.a?'V':'F')}\n`;
+  });
+
+  PQ.forEach((q, i) => {
+    const v = document.getElementById(`pq_${i}`)?.value.trim() || '—';
+    pLines += `${i+1}. ${q}\n→ ${v}\n\n`;
+  });
+
+  const total = mScore + fScore + tScore;
+  const max = VOCAB.length + FILL.length + TF.length;
+
+  const msg = `📚 Д/З: «El estrés y la vida moderna» · A2\n👤 ${name}\n📊 Итого: ${total}/${max}\n\n`
+    + `1️⃣ СООТВЕТСТВИЕ (${mScore}/${VOCAB.length}):\n${mLines}\n`
+    + `2️⃣ ВСТАВЬ СЛОВО (${fScore}/${FILL.length}):\n${fLines}\n`
+    + `3️⃣ V/F (${tScore}/${TF.length}):\n${tLines}\n`
+    + `4️⃣ ЛИЧНЫЕ ОТВЕТЫ:\n${pLines}`;
+
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
+    });
+    const d = await r.json();
+    if (d.ok) {
+      status.textContent = '✓ Отправлено учителю!';
+      status.className = 'status-msg ok';
+    } else throw new Error(d.description);
+  } catch(e) {
+    status.textContent = '⚠ Ошибка: ' + e.message;
+    status.className = 'status-msg err';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
